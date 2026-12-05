@@ -84,11 +84,11 @@ dir_diff() {
 #   fcd 
 # -----------------------------------------------------------------------------
 fcd() {
-    # fd -t d : lists all dirs spanning from the cwd 
+    # fd -t d : lists all dirs and symlinks that are dirs spanning from the cwd 
     # These dirs are then piped to fzf so they can be fuzzy found
     # The choosen dir serves as argument for cd
     local dir
-    dir=$(fd -t d -H | fzf) || return 1
+    dir=$(fd -L -t d -H | fzf) || return 1
     cd "$dir" || return 1
 }
 
