@@ -83,3 +83,5 @@ path_add "$(go env GOPATH)/bin"	after                                           
 path_add "/home/carlos/.local/share/nvim/mason/bin" after                           # nvim mason
 path_add "/home/carlos/Public/v" after                                              # vlang
 
+#   chicken scheme
+export CHICKEN_REPOSITORY_PATH="$HOME/.chicken/lib:/usr/lib64/chicken/11"

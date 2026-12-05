@@ -18,15 +18,16 @@ set $left h
 set $down j
 set $up k
 set $right l
-# Your preferred terminal emulator
-set $term ghostty
+
+# Terminal Configuration
+set $term env GTK_IM_MODULE=simple ghostty
 # Your preferred application launcher
 set $menu wmenu-run
 
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
+output * bg ~/Pictures/WallPapers/Deep_Space_72_Without_A_Logo.jpg fill
 output eDP-1 resolution 1920x1080 position 0,0 scale 1
 
 ### Idle configuration
@@ -59,8 +60,7 @@ input "type:touchpad" {
 # Basics:
 #
     # Start a terminal
-    # bindsym $mod+Return exec $term
-    bindsym $mod+Return exec ghostty --gtk-single-instance=false
+    bindsym $mod+Return exec env GTK_IM_MODULE=simple ghostty --gtk-single-instance=false
 
     # Kill focused window
     bindsym $mod+Shift+q kill
@@ -204,8 +204,7 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
     # Special key to take a screenshot with grim
-    bindsym Print exec grim
-
+    bindsym Print exec mkdir -p ~/Pictures/ScreenShots && grim ~/Pictures/ScreenShots/$(date +'%Y%m%d_%Hh%Mm%Ss_grim.png')
 # Use Waybar instead of the default swaybar
 bar {
     swaybar_command waybar
