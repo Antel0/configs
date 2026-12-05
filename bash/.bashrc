@@ -76,6 +76,36 @@ dir_diff() {
     echo "GIT DIFF COMMAND: git diff --no-index $1 $2"
     git diff --no-index $1 $2 | nvim -c 'setlocal buftype=nofile bufhidden=wipe nobuflisted noswapfile' -
 }
+
+# -----------------------------------------------------------------------------
+# fcd : Fuzzy find Directory to cd to 
+#
+# Usage:
+#   fcd 
+# -----------------------------------------------------------------------------
+fcd() {
+    # fd -t d : lists all dirs spanning from the cwd 
+    # These dirs are then piped to fzf so they can be fuzzy found
+    # The choosen dir serves as argument for cd
+    local dir
+    dir=$(fd -t d | fzf) || return 1
+    cd "$dir" || return 1
+}
+
+# -----------------------------------------------------------------------------
+# fnvim : Fuzzy find file to open in nvim
+#
+# Usage:
+#   fnvim 
+# -----------------------------------------------------------------------------
+fnvim() {
+    # fd -t f -H : lists all files recursively from this directory, even hidden ones
+    # These files are then piped to fzf so they can be fuzzy found
+    # fzf -m : allows to select multiple
+    # The choosen files serves as arguments to nvim, which opens all of them in a separate tabs
+    files=$(fd -t f -H | fzf -m) || return 1
+    nvim -p $files
+}
                                                                          # PATH
 #   golang
 path_add "/usr/local/go/bin" after		                                            # to be able to use go
