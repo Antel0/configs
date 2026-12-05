@@ -88,7 +88,7 @@ fcd() {
     # These dirs are then piped to fzf so they can be fuzzy found
     # The choosen dir serves as argument for cd
     local dir
-    dir=$(fd -t d | fzf) || return 1
+    dir=$(fd -t d -H | fzf) || return 1
     cd "$dir" || return 1
 }
 

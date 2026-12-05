@@ -22,7 +22,8 @@ set $right l
 # Terminal Configuration
 set $term env GTK_IM_MODULE=simple ghostty
 # Your preferred application launcher
-set $menu wmenu-run
+# set $menu wmenu-run
+set $menu fuzzel
 
 ### Output configuration
 #
