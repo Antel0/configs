@@ -13,6 +13,7 @@ adjust-cell-height = 15%
 # Run `ghostty +list-themes` in your terminal to see all options
 theme = Dark Modern
 cursor-style = block
+background-opacity = 0.88
 
 # --- [ Clipboard ] ---
 clipboard-read = allow
